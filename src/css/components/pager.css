@@ -74,14 +74,14 @@
 .pager-new[hidden] { display: none; }
 .pager-first.has-new { border-color: var(--amber); }
 
-/* Khung hẹp: "Page X / Y" lên hàng trên, « ‹ Prev | Next › » ở hàng dưới */
+/* Khung hẹp: « Page X / Y » ở hàng trên, ‹ Prev | Next › chia đôi hàng dưới (đủ chỗ cho chữ ở cột 1024px) */
 @container (max-width: 300px) {
   .pager-bar {
     grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
-    grid-template-areas: "info info info info" "first prev next last";
-    row-gap: 4px;
-    padding-top: 0;
+    grid-template-areas: "first info info last" "prev prev next next";
+    gap: 6px 4px;
   }
-  .pager-info { padding-bottom: 4px; }
   .pager-btn { padding: 0 4px; }
+  .pager-edge { width: 28px; }
+  .pager-info { font-size: 0.68rem; }
 }

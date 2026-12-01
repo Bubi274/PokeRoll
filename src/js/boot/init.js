@@ -175,5 +175,6 @@ if (typeof document !== "undefined") {
     challengeSlot, rerolledChallenge,
     CHALLENGE_SOURCES, challenge, challengeCase, challengeSourceProblem, entryFromSlot, nextChallengeIndex, sourceForIndex,
     challengeSourceLabel, pickChallengeGroup, challengeGroupCase, cleanChallengeGroups,
-    challengeTeamFull, canRemoveChallengeSlot, removeChallengeSlot };
+    challengeTeamFull, canRemoveChallengeSlot, removeChallengeSlot,
+    HISTORY_PAGE_SIZE, newPager, pageOf, goPage, resetPager };
 }

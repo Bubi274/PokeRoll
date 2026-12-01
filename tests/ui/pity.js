@@ -7,6 +7,11 @@ const TMP = path.join(require("os").tmpdir(), "pokeroll-tests");
 app.setPath("userData", path.join(TMP, "userdata-pity"));
 const PAGE = path.join(__dirname, "..", "..", "index.html");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Roll history xem theo trang 5 lượt: đọc qua mọi trang (bấm Next tới trang cuối), xong về trang 1
+const allHistory = (pick) => `(() => { const nav = document.getElementById("history-pager"), go = (w) => nav.querySelector('[data-go="' + w + '"]');
+  go("first").click(); const out = [];
+  for (;;) { out.push(...[...document.querySelectorAll(${JSON.stringify(pick)})].map(t => t.textContent)); if (go("next").disabled) break; go("next").click(); }
+  go("first").click(); return out; })()`;
 let fails = 0;
 const check = (name, ok, info = "") => { if (!ok) fails++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${info ? "  — " + info : ""}`); };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -100,7 +105,7 @@ app.whenReady().then(async () => {
   check("10th open: both counters reset", same(await js(`state.pity.case`), { purple: 0, gold: 0 }));
   await closePopup();
   await js(`showView("collection")`); await sleep(200);
-  check("Roll history shows the Pity tags", await js(`document.querySelectorAll("#history-list .pity-tag").length`) === 2);
+  check("Roll history shows the Pity tags", (await js(allHistory("#history-list .pity-tag"))).length === 2);
 
   // 5. Custom: mỗi chế độ một bộ đếm; Minigame không có thanh
   await js(`showView("custom"); selectCustomMode("type-roulette")`); await sleep(200);
