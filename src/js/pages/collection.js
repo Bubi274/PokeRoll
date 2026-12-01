@@ -91,12 +91,22 @@ function renderCollection() {
 
   renderMinigameCollections();
 
+  renderHistory();
+}
+
+// Roll history: xem theo trang 5 lượt như Recent drops (src/js/ui/pager.js), dòng đếm vẫn tính toàn bộ lịch sử.
+const historyPager = newPager();
+let historyPagerMounted = false;
+
+function renderHistory() {
+  if (!historyPagerMounted) { mountPager("history-pager", historyPager, renderHistory); historyPagerMounted = true; }
   const history = shownHistory();
   $("history-count").textContent = history.length
     ? `Last ${history.length} opens` : "";
   const fmtTime = (t) => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-  $("history-list").innerHTML = history.length
-    ? history.map((h) => {
+  const page = pageOf(historyPager, history);
+  $("history-list").innerHTML = page.length
+    ? page.map((h) => {
       if (isMinigameEntry(h)) return minigameHistoryRow(h, fmtTime(h.t));
       const p = state.byId.get(h.id);
       return historyRow({
@@ -108,6 +118,7 @@ function renderCollection() {
       });
     }).join("")
     : `<li class="hint">No cases opened yet. Open your first case on the Case tab.</li>`;
+  updatePagerNav("history-pager", historyPager, history.length > 0);
 }
 
 // Khung một dòng Roll history (HTML đã escape sẵn): cls màu vạch, attrs thuộc tính của nút bấm, thumb ảnh nhỏ, name tên,
@@ -138,6 +149,8 @@ function clearData() {
   renderPityMeters();
   clearChallengeProgress(); // đội, mã và reroll của tab Challenge
   clearMinigameProgress(); // bộ sưu tập và lịch sử riêng của Minigame
+  resetPager(recentPager); // Recent drops và Roll history về trang 1
+  resetPager(historyPager);
   renderRecent();
   updateCollectionTab();
   renderCollection();

@@ -1,0 +1,87 @@
+/* Thanh chuyển trang của Recent drops và Roll history (src/js/ui/pager.js):
+   ‹ Prev | « | Page X / Y | » | Next ›. Hết trang thì nút tương ứng mờ đi; nhãn "New" trên nút « khi có lượt mới ở trang 1.
+   Khung hẹp (cột Recent drops ở màn hình rộng, điện thoại 320px): số trang lên hàng riêng ở trên, 4 nút ở hàng dưới. */
+.pager {
+  container-type: inline-size;
+  min-width: 0;
+}
+.pager[hidden] { display: none; }
+
+.pager-bar {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "prev first info last next";
+  align-items: center;
+  gap: 6px;
+  max-width: 440px; /* khung rộng (Roll history, điện thoại xoay ngang): gom các nút vào giữa */
+  margin: 0 auto;
+  padding-top: 7px; /* chỗ cho nhãn "New" nhô lên trên nút « */
+}
+.pager-prev  { grid-area: prev; }
+.pager-first { grid-area: first; }
+.pager-info  { grid-area: info; }
+.pager-last  { grid-area: last; }
+.pager-next  { grid-area: next; }
+
+.pager-btn {
+  position: relative;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+.pager-btn:hover:not(:disabled) { border-color: var(--accent); }
+.pager-btn:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+.pager-btn:disabled { opacity: 0.35; cursor: default; }
+.pager-edge { width: 32px; padding: 0; font-size: 0.95rem; line-height: 1; }
+
+.pager-info {
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Nhãn "New" nhỏ đè lên góc nút « (không làm nút rộng ra) */
+.pager-new {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: #1a1200;
+  background: var(--amber);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.pager-new[hidden] { display: none; }
+.pager-first.has-new { border-color: var(--amber); }
+
+/* Khung hẹp: « Page X / Y » ở hàng trên, ‹ Prev | Next › chia đôi hàng dưới (đủ chỗ cho chữ ở cột 1024px) */
+@container (max-width: 300px) {
+  .pager-bar {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas: "first info info last" "prev prev next next";
+    gap: 6px 4px;
+  }
+  .pager-btn { padding: 0 4px; }
+  .pager-edge { width: 28px; }
+  .pager-info { font-size: 0.68rem; }
+}

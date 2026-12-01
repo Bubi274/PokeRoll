@@ -9,6 +9,11 @@ const SHOTS = path.join(TMP, "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
 const T = require("./timing");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Roll history xem theo trang 5 lượt: đọc qua mọi trang (bấm Next tới trang cuối), xong về trang 1
+const allHistory = (pick) => `(() => { const nav = document.getElementById("history-pager"), go = (w) => nav.querySelector('[data-go="' + w + '"]');
+  go("first").click(); const out = [];
+  for (;;) { out.push(...[...document.querySelectorAll(${JSON.stringify(pick)})].map(t => t.textContent)); if (go("next").disabled) break; go("next").click(); }
+  go("first").click(); return out; })()`;
 let fails = 0;
 const check = (name, ok, info = "") => { if (!ok) fails++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${info ? "  — " + info : ""}`); };
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -277,7 +282,7 @@ app.whenReady().then(async () => {
   const lastCustom = hist.find((h) => h.mode);
   check("Recent drops: Case open untagged, Custom drop tagged \"Type · <type>\"", recent[0] === "" && recent[1] === `Type · ${cap(lastCustom.detail)}`, JSON.stringify(recent));
   await tab("collection"); await sleep(300);
-  const histTags = await js(`[...document.querySelectorAll("#history-list .src-tag")].map(t => t.textContent)`);
+  const histTags = await js(allHistory("#history-list .src-tag"));
   check("Roll history: \"Case\" / \"Type Roulette · <type>\"", histTags[0] === "Case" && histTags[1] === `Type Roulette · ${cap(lastCustom.detail)}` && histTags.slice(-2).every((t) => t === "Case"));
 
   // ---- 12. Quy tắc "chỉ có Pokémon hiếm" (giả lập: mọi Ghost Blue/Purple/Pink đổi thành Red trong trang) ----

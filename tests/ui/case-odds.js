@@ -1,5 +1,5 @@
 // Kiểm tra bảng "Current case" ở trang Case: % hiển thị là tỉ lệ thật (effectiveChances, đã tính hạ bậc),
-// cộng lại bằng 100%, thanh nền dài theo tỉ lệ thật; tỉ lệ bậc trong popup kết quả; "No drops yet".
+// cộng lại bằng 100%, thanh nền dài theo tỉ lệ thật; tỉ lệ bậc trong popup kết quả; "No rolls yet".
 const { app, BrowserWindow } = require("electron");
 const path = require("path");
 const fs = require("fs");
@@ -27,7 +27,8 @@ app.whenReady().then(async () => {
   await js(`localStorage.clear()`); await win.reload(); await sleep(400);
 
   // ---- 1. Recent drops chưa có lượt nào ----
-  check("Recent drops empty: \"No drops yet\"", (await js(`document.querySelector("#recent-row .recent-empty").textContent`)) === "No drops yet");
+  check("Recent drops empty: \"No rolls yet\", no page bar", (await js(`document.querySelector("#recent-row .recent-empty").textContent`)) === "No rolls yet"
+    && (await js(`document.getElementById("recent-pager").hidden`)));
 
   // Đọc một bảng tỉ lệ (Case hoặc panel Custom) và so với effectiveChances của hòm groups
   await js(`

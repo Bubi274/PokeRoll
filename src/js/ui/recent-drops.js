@@ -1,4 +1,4 @@
-// Danh sách Recent drops và nhãn nguồn của một lượt quay (dùng cả ở Roll history).
+// Danh sách Recent drops (xem theo trang) và nhãn nguồn của một lượt quay (dùng cả ở Roll history).
 "use strict";
 
 // ----- Recent drops (trang Case) -----
@@ -69,11 +69,18 @@ function shownHistory() {
   return merged;
 }
 
-// Lịch sử lưu mới nhất trước → lượt mới nhất nằm trên cùng.
+// Xem theo trang toàn bộ lịch sử (src/js/ui/pager.js); lịch sử lưu mới nhất trước → lượt mới nhất ở trên cùng trang 1.
+// Chỉ gọi sau khi dải quay dừng, nên lượt mới không lộ ra sớm.
+const recentPager = newPager();
+let recentPagerMounted = false;
+
 function renderRecent() {
-  const recent = shownHistory().slice(0, RECENT_DROPS);
-  $("recent-row").innerHTML = recent.length
-    ? recent.map(recentItem).join("")
-    : `<li class="recent-empty">No drops yet</li>`;
+  if (!recentPagerMounted) { mountPager("recent-pager", recentPager, renderRecent); recentPagerMounted = true; }
+  const history = shownHistory();
+  const page = pageOf(recentPager, history);
+  $("recent-row").innerHTML = page.length
+    ? page.map(recentItem).join("")
+    : `<li class="recent-empty">No rolls yet</li>`;
+  updatePagerNav("recent-pager", recentPager, history.length > 0);
 }
 

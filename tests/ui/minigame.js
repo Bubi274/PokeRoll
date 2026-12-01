@@ -162,13 +162,22 @@ app.whenReady().then(async () => {
     snap1 === snap0 ? "" : `${snap0.slice(0, 200)} vs ${snap1.slice(0, 200)}`);
   check("Main roll history (pokeroll.history) unchanged", JSON.stringify(await store("pokeroll.history")) === JSON.stringify(OLD_HISTORY));
   await tab("collection");
-  const rows = await js(`[...document.querySelectorAll("#history-list .hist")].map(b => ({ cls: b.className, meta: b.querySelector(".hist-meta").textContent.replace(/\\s+/g, " "), name: b.querySelector(".hist-name").firstChild.textContent.trim() }))`);
+  // Roll history xem theo trang 5 lượt: trang 1 là 5 lượt Minigame, trang 2 là 2 lượt cũ
+  const histRows = `[...document.querySelectorAll("#history-list .hist")].map(b => ({ cls: b.className, meta: b.querySelector(".hist-meta").textContent.replace(/\\s+/g, " "), name: b.querySelector(".hist-name").firstChild.textContent.trim() }))`;
+  const rows = await js(histRows);
+  await js(`document.querySelector('#history-pager [data-go="next"]').click()`);
+  rows.push(...await js(histRows));
+  await js(`document.querySelector('#history-pager [data-go="first"]').click()`);
   check("Roll history: Minigame opens first (newest), labelled \"Minigame · Pokémon Case\", then the old opens",
     rows.length === 7 && rows.slice(0, 5).every((x) => x.cls.includes("r-minigame") && x.meta.includes("Minigame · Pokémon Case")) && rows[4].name === firstWinner
     && rows[5].name === "Charizard" && rows[6].name === "Pikachu", rows.map((x) => x.name + " / " + x.meta).slice(3).join(" | "));
   check("Roll history count covers both sources", (await js(`document.getElementById("history-count").textContent`)) === "Last 7 opens");
   await tab("case");
-  const recent = await js(`[...document.querySelectorAll("#recent-row .recent-item")].map(b => ({ cls: b.className, tag: (b.querySelector(".src-tag") || {}).textContent || "" }))`);
+  const recentRows = `[...document.querySelectorAll("#recent-row .recent-item")].map(b => ({ cls: b.className, tag: (b.querySelector(".src-tag") || {}).textContent || "" }))`;
+  const recent = await js(recentRows);
+  await js(`document.querySelector('#recent-pager [data-go="next"]').click()`);
+  recent.push(...await js(recentRows));
+  await js(`document.querySelector('#recent-pager [data-go="first"]').click()`);
   check("Recent drops: Minigame opens with a small \"Minigame\" tag, old opens after them", recent.length === 7
     && recent.slice(0, 5).every((x) => x.cls.includes("r-minigame") && x.tag === "Minigame") && recent[5].tag === "Type · Fire" && recent[6].tag === "", recent.map((x) => x.tag).join());
   await tab("custom");
@@ -296,7 +305,8 @@ app.whenReady().then(async () => {
   check("After reload: stone collection, duplicates and Minigame history kept", JSON.stringify(await store(K.stones)) === before.stones && JSON.stringify(await store(K.history)) === before.history
     && c.title === `Mega Stones ${c.owned}/156` && c.dupesOk && c.missingOk && (await js(`minigame.history.length`)) === 67); // 5 Pokémon + 62 đá
   check("After reload: Roll history shows Minigame + old opens", (await js(`document.getElementById("history-count").textContent`)) === "Last 69 opens"
-    && (await js(`document.querySelectorAll("#history-list .hist.r-minigame").length`)) === 67);
+    && (await js(`document.querySelectorAll("#history-list .hist.r-minigame").length`)) === 5
+    && (await js(`document.querySelector("#history-pager .pager-info").textContent`)) === "Page 1 / 14");
   check("After reload: Pokémon collection and stats unchanged", (await js(`statsSnap()`)) === snap0);
   await tab("custom");
   m = await js(`mgPanel()`);
@@ -354,7 +364,9 @@ app.whenReady().then(async () => {
   check("…and the main history is still intact", lim.main === mainBefore && lim.mainState === OLD_HISTORY.length, lim.main);
   await tab("collection");
   check("Roll history after: 200 Minigame + the 2 old opens", (await js(`document.getElementById("history-count").textContent`)) === "Last 202 opens"
-    && (await js(`[...document.querySelectorAll("#history-list .hist")].slice(-2).map(b => b.querySelector(".hist-name").firstChild.textContent.trim()).join()`)) === "Charizard,Pikachu");
+    && (await js(`document.querySelector("#history-pager .pager-info").textContent`)) === "Page 1 / 41"
+    && (await js(`document.querySelector('#history-pager [data-go="last"]').click(); [...document.querySelectorAll("#history-list .hist")].slice(-2).map(b => b.querySelector(".hist-name").firstChild.textContent.trim()).join()`)) === "Charizard,Pikachu");
+  await js(`document.querySelector('#history-pager [data-go="first"]').click()`);
   check("Stone collection counts every open (incl. ones past the history limit)", await js(`Object.values(JSON.parse(localStorage.getItem("${K.stones}"))).reduce((s, e) => s + e.count, 0)`) === 61 + 1 + 230);
   check("Pokémon collection and stats still unchanged", (await js(`statsSnap()`)) === snap0);
 

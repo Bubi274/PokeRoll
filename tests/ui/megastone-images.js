@@ -105,14 +105,14 @@ app.whenReady().then(async () => {
     // Recent drops (32px)
     await tab("case");
     r = await imagesIn("#recent-row");
-    check(`${label} Recent drops: stone PNGs at 32px`, allPng(r, r.count) && r.count === 12 && r.sizes.join() === "32x32", JSON.stringify(r));
+    check(`${label} Recent drops: stone PNGs at 32px`, allPng(r, r.count) && r.count === 5 && r.sizes.join() === "32x32", JSON.stringify(r));
 
     // Bộ sưu tập đá (64px) và Roll history (32px)
     await tab("collection");
     r = await imagesIn("#mgc-megastone-grid");
     check(`${label} Mega Stones collection: all 156 tiles show their PNG (64px), owned or missing`, allPng(r, 156) && r.sizes.join() === "64x64", JSON.stringify(r));
     r = await imagesIn("#history-list");
-    check(`${label} Roll history: stone PNGs at 32px`, allPng(r, 13) && r.sizes.join() === "32x32", JSON.stringify(r));
+    check(`${label} Roll history: stone PNGs at 32px`, allPng(r, 5) && r.sizes.join() === "32x32", JSON.stringify(r));
     await js(`document.querySelector('#mgc-megastone-grid [data-item="mushironitex"]').click()`); await sleep(200);
     r = await imagesIn("#detail-body");
     check(`${label} stone detail popup: PNG at 192px; Mushiro has no Pokémon image in the corner`, allPng(r, 1) && r.sizes.join() === "192x192" && !(await js(`!!document.querySelector("#detail-body .stone-mon")`)), JSON.stringify(r));
