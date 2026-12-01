@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="src/css/components/buttons.css">
   <link rel="stylesheet" href="src/css/components/reel.css">
   <link rel="stylesheet" href="src/css/components/recent-drops.css">
+  <link rel="stylesheet" href="src/css/components/pager.css">
   <link rel="stylesheet" href="src/css/components/mini-tile.css">
   <link rel="stylesheet" href="src/css/layout/footer.css">
   <link rel="stylesheet" href="src/css/components/gen-grid.css">
@@ -97,12 +98,14 @@
     </div>
     </div>
 
-    <!-- Những lần quay gần đây (mới nhất ở trên) -->
+    <!-- Những lần quay gần đây, xem theo trang 5 lượt (mới nhất ở trang 1) -->
     <section class="panel recent-panel" id="recent-panel" aria-labelledby="recent-title">
       <div class="panel-head">
         <h2 id="recent-title">Recent drops</h2>
       </div>
       <ol class="recent-row" id="recent-row"></ol>
+      <!-- Thanh chuyển trang (src/js/ui/pager.js) -->
+      <nav class="pager recent-pager" id="recent-pager" aria-label="Recent drops pages" hidden></nav>
       <button type="button" class="btn btn-ghost recent-more" id="btn-see-collection">View collection</button>
     </section>
     </div>
@@ -195,6 +198,7 @@
         <span class="modal-sub" id="history-count"></span>
       </div>
       <ol class="history-list" id="history-list"></ol>
+      <nav class="pager history-pager" id="history-pager" aria-label="Roll history pages" hidden></nav>
     </section>
   </main>
 
@@ -470,6 +474,7 @@
   <script src="src/js/ui/reel.js"></script>
   <script src="src/js/ui/sound.js"></script>
   <script src="src/js/ui/result-popup.js"></script>
+  <script src="src/js/ui/pager.js"></script>
   <script src="src/js/ui/recent-drops.js"></script>
   <script src="src/js/ui/case-contents.js"></script>
   <script src="src/js/ui/pokemon-detail.js"></script>

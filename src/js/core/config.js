@@ -106,7 +106,7 @@ const TYPE_COLORS = {
 };
 
 const HISTORY_LIMIT = 200;   // số lần quay gần nhất được lưu lại
-const RECENT_DROPS = 12;     // số thẻ hiện ở mục "Recent drops"
+// Recent drops / Roll history xem theo trang, mỗi trang HISTORY_PAGE_SIZE lượt (src/js/ui/pager.js)
 
 const STORAGE_KEY_GENS = "pokeroll.selectedGens";
 const STORAGE_KEY_COLLECTION = "pokeroll.collection"; // { [id]: { count, shiny, first } }
