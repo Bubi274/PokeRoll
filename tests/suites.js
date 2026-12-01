@@ -18,7 +18,7 @@ const SUITE_TIMES = {
   "ui/case": 34.8, "ui/case-odds": 9.4, "ui/custom": 20.4, "ui/layout": 5.4, "ui/type-roulette": 47.3, "ui/biome-roulette": 42.8,
   "ui/case-contents": 14.0, "ui/wheel-keep": 29.7, "ui/motion": 22.4, "ui/desktop": 2.7, "ui/reel-timing": 93.7, "ui/custom-pool": 8.1,
   "ui/letter-roulette": 34.6, "ui/reel-resize": 45.3, "ui/reel-hidden": 46.7, "ui/wheel-fallback": 55.2, "ui/transition-end": 31.3,
-  "ui/history": 2.6, "ui/history-pages": 12.0, "ui/favicon": 0.7, "ui/navigation": 1.3, "ui/minigame": 42.0, "ui/megastone-images": 10.9, "ui/megastone-dpr": 16.9, "ui/pity": 3.5, "ui/challenge": 12.0,
+  "ui/history": 2.6, "ui/history-pages": 19.7, "ui/favicon": 0.7, "ui/navigation": 1.3, "ui/minigame": 42.0, "ui/megastone-images": 10.9, "ui/megastone-dpr": 16.9, "ui/pity": 3.5, "ui/challenge": 12.0,
 };
 
 const suiteName = ([kind, name]) => `${kind}/${name}`;
